@@ -1,5 +1,7 @@
 # Network Topology & Consortium Governance
 
+> **Superseded pilot topology (historical reference):** The Fabric/HCC topology below is preserved as design history. For the current CometBFT four-validator pilot, see [testnet](../deploy/testnet/README.md) and [approved roadmap](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLedger/COMETBFT-ROADMAP.md). Harran, Hacettepe, Şanlıurfa Metropolitan Municipality and Almanya Üniversitesi are candidate slots only. Three equal-weight votes are required. No institution has committed.
+
 [Turkish](NETWORK-TOPOLOGY.tr.md)
 
 **Status:** Founder-selected initial logical membership; proposed synthetic pilot design, not an operating consortium. Harran University and Human-Centered Computing (HCC) are the two intended organizations. Their participation, administrators, infrastructure, certificates, data sharing and operation require separate institutional authorization. No third organization is assigned initially.
