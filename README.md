@@ -18,6 +18,12 @@ NextLedger is the independent, shared record-integrity and permissioned blockcha
 - Use independent verification and multi-organization governance; a network controlled by one administrator is not independently tamper-resistant. Hyperledger Fabric is the preferred permissioned blockchain candidate for a synthetic pilot, pending version, license, threat and operational review.
 - Distinguish pending evidence, committed valid receipt, invalid/conflict and unavailable verification. A successful proof establishes recorded integrity, not the truth, legality, human approval or human benefit of the original record.
 
+## Network Topology
+
+Harran University and Human-Centered Computing (HCC) are the two initial logical organizations. Proposed synthetic pilot: four SmartBFT orderers (two per organization), one peer per organization and both organizations endorsing. One faulty orderer is tolerated under the fault assumptions; one whole organization outage is not. Future institutions may join through reviewed, versioned membership governance. This is a design, not confirmed institutional participation or a deployed network.
+
+[English specification](docs/NETWORK-TOPOLOGY.md) · [Turkish](docs/NETWORK-TOPOLOGY.tr.md)
+
 ## Module Boundaries
 
 NextLedger owns evidence commitments, receipts, verification proofs and append-only revision references, not source records, identities, authorization decisions or independent audit conclusions. NextID/NextRole identify and authorize actors, NextApproval records human decisions, NextAudit independently verifies integrity and process, NextLog supplies restricted operational events, NextMonitor tracks health, NextConfig holds private institutional settings and secure key references. NextCollect, NextContribution, NextResult and NextApproval may submit eligible evidence. NextVote must preserve ballot secrecy; use approved aggregate or unlinkable evidence, not voter-linked ballots.

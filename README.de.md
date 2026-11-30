@@ -18,6 +18,12 @@ NextLedger ist das eigenständige gemeinsame Modul für Datenintegrität und Nac
 - Unabhängige Überprüfung und organisationsübergreifende Governance; ein einzelner Administrator bedeutet keine unabhängige Manipulationsresistenz. Hyperledger Fabric ist der bevorzugte Kandidat für einen synthetischen Pilotversuch; Version, Lizenz, Bedrohungen und Betrieb werden zuvor geprüft.
 - Ausstehende, gültig bestätigte, ungültige und nicht überprüfbare Belege unterscheiden. Ein Nachweis bestätigt Integrität, nicht Wahrheit, Rechtmäßigkeit, menschliche Genehmigung oder Nutzen.
 
+## Network Topology
+
+Harran University und Human-Centered Computing (HCC) bilden die zwei vorgesehenen logischen Organisationen. Synthetischer Pilot: vier SmartBFT-Orderer (zwei je Organisation), je ein Peer und Endorsement beider Organisationen. Ein fehlerhafter Orderer ist unter den Annahmen tolerierbar, nicht der Ausfall einer ganzen Organisation. Weitere Institutionen können über geprüfte, versionierte Mitgliedschaftsregeln beitreten. Keine bestätigte institutionelle Teilnahme oder produktive Bereitstellung.
+
+[English specification](docs/NETWORK-TOPOLOGY.md) · [Turkish](docs/NETWORK-TOPOLOGY.tr.md)
+
 ## Module Boundaries
 
 NextLedger verantwortet kryptografische Nachweise, Belege und anhängbare Revisionsreferenzen, nicht Quelldaten, Identitäten, Autorisierung oder unabhängige Prüfentscheidungen. NextID/NextRole identifizieren und autorisieren, NextApproval dokumentiert menschliche Entscheidungen, NextAudit prüft unabhängig, NextLog liefert beschränkte Betriebsereignisse, NextMonitor überwacht und NextConfig hält private Einstellungen und Schlüsselreferenzen. NextCollect, NextContribution, NextResult und NextApproval liefern geeignete Nachweise. NextVote wahrt das Wahlgeheimnis; nur genehmigte aggregierte oder nicht zuordenbare Nachweise.
