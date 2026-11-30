@@ -15,12 +15,12 @@ NextLedger وحدة مستقلة ومشتركة لإثبات سلامة السج
 - إنشاء التزامات مشفرة ذات إصدارات وأغلفة أدلة موقعة وإيصالات قابلة للإلحاق فقط وأدلة تشفيرية قابلة للتحقق.
 - تسجيل التصحيحات أو السحب أو الاستبدال المصرح بها كإصدار جديد مرتبط؛ وعدم الكتابة فوق الأدلة السابقة خفية.
 - إبقاء المستندات والسجلات المنظمة خارج السلسلة في الوحدة المصدرية أو NextData أو NextStorage مع تشفير وسياسة احتفاظ. عدم وضع بيانات شخصية خام أو بيانات اعتماد أو أصوات أو معرفات أشخاص قابلة للربط على السلسلة. قد تكشف التجزئات والبيانات الوصفية المعلومات أيضًا؛ تستخدم التزامات عشوائية وبيانات وصفية دنيا معتمدة.
-- التحقق المستقل والحوكمة متعددة المؤسسات؛ تحكم مسؤول واحد بالشبكة لا يحقق مقاومة مستقلة للتلاعب. Hyperledger Fabric هو المرشح المفضل لتجربة اصطناعية مأذونة بعد مراجعة الإصدار والترخيص والتهديدات والتشغيل.
+- التحقق المستقل والحوكمة متعددة المؤسسات؛ المسؤول الواحد لا يمثل مجالات ثقة مستقلة. تم اختيار CometBFT v0.40.0 للتجربة الاصطناعية، ويظل Fabric بديلاً تاريخياً.
 - التمييز بين الدليل المعلق والإيصال الصحيح المؤكد والتعارض أو عدم الصلاحية وتعذر التحقق. إثبات السلامة لا يثبت حقيقة السجل أو مشروعيته أو الموافقة البشرية أو المنفعة البشرية.
 
 ## Network Topology
 
-المنظمتان المنطقيتان الأوليتان هما جامعة حران وHuman-Centered Computing (HCC). تقترح التجربة الاصطناعية أربعة Orderers بنظام SmartBFT (اثنان لكل منظمة) وPeer واحد لكل منظمة وتأييد المنظمتين. يمكن تحمل عطل Orderer واحد وفق الافتراضات، وليس تعطل منظمة كاملة. تنضم المؤسسات الأخرى وفق حوكمة عضوية معتمدة ومُرقمة الإصدارات. هذا تصميم وليس مشاركة مؤسسية مؤكدة أو شبكة منشورة.
+أربعة مدققين متساويي الوزن مرشحون: جامعة حران (التنسيق فقط)، جامعة حاجت تبه، بلدية شانلي أورفا الكبرى، وAlmanya Üniversitesi (اسم مؤقت). يلزم ثلاثة أصوات لتأكيد الكتلة ويتبدل المقترح تلقائياً. مع عقدتين نشطتين يتوقف التأكيد الجديد. قائمة الانتظار الدائمة وظيفة منتج مخططة، وتزامن العقد عند العودة. لا توجد مشاركة مؤسسية مؤكدة.
 
 [English specification](docs/NETWORK-TOPOLOGY.md) · [Turkish](docs/NETWORK-TOPOLOGY.tr.md)
 
@@ -36,8 +36,11 @@ NextLedger وحدة مستقلة ومشتركة لإثبات سلامة السج
 - [مواصفات إطار العمل](https://github.com/human-centered-computing/nextlife-framework/blob/main/NextLedger/README.ar.md)
 - [تحليل NextRoadmap](https://github.com/human-centered-computing/nextroadmap/tree/main/NextLedger)
 - [Security & Governance](https://github.com/human-centered-computing/nextlife/tree/main/Security-and-Governance)
-- [Hyperledger Fabric documentation](https://hyperledger-fabric.readthedocs.io/en/latest/)
+- [CometBFT Core](https://github.com/human-centered-computing/nextopensource/tree/main/Core/NextLedger-Core)
+- [Implementation roadmap](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLedger/COMETBFT-ROADMAP.md)
+- [Synthetic Docker testnet](deploy/testnet/README.md)
+- [Historical Fabric alternative](https://hyperledger-fabric.readthedocs.io/en/latest/)
 - [NIST IR 8202](https://csrc.nist.gov/pubs/ir/8202/final)
 - [RFC 9162](https://datatracker.ietf.org/doc/html/rfc9162)
 
-**Status:** أساس خاص للتوثيق والبنية. لا توجد شبكة سلسلة كتل منشورة أو مفاتيح أو بيانات حقيقية أو عقد ذكي أو عقد مستقلة الإدارة أو دليل إنتاجي مثبت.
+**Status:** إعداد Docker والاختبارات للمراجعة؛ لا نتائج تشغيل أو واجهة منتج أو نشر مؤسسي مثبتة.
