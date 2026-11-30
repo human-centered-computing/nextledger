@@ -1,7 +1,5 @@
 name: NextLedger synthetic four-validator testnet
 on:
-  pull_request:
-    paths: ['deploy/testnet/**', 'core.lock', '.github/workflows/synthetic-testnet.yml']
   workflow_dispatch:
 permissions:
   contents: read
