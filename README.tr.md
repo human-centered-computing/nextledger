@@ -18,6 +18,12 @@ NextLedger, NextLife'ın bağımsız ve ortak veri bütünlüğü ve izinli blok
 - Bağımsız doğrulama ve farklı organizasyonların yönetişimi esastır; tek yönetici bütün ağı kontrol ediyorsa bağımsız değişiklik direnci sağlanmaz. Hyperledger Fabric, sürüm, lisans, tehdit ve işletim incelemesi sonrası sentetik pilot için öncelikli izinli blok zinciri adayıdır.
 - Bekleyen kayıt, geçerli kesinleşmiş makbuz, geçersiz/çakışan kayıt ve doğrulamanın geçici olarak kullanılamaması ayırt edilir. Kanıt kayıt bütünlüğünü gösterir; ilk verinin gerçekliğini, hukuka uygunluğunu, insan onayını veya insan faydasını tek başına kanıtlamaz.
 
+## Network Topology
+
+Başlangıçta iki mantıksal organizasyon: Harran Üniversitesi ve Human-Centered Computing (HCC). Önerilen sentetik pilot: kurum başına iki SmartBFT orderer, bir peer ve iki kurumun teknik endorsement'ı. Varsayımlar altında bir orderer hatası tolere edilir; bir kurumun tümden kaybı tolere edilmez. Yeni kurumlar sürümlü ve onaylı üyelik yönetimiyle katılabilir. Gerçek kurum katılımı veya çalışan ağ iddiası değildir.
+
+[English specification](docs/NETWORK-TOPOLOGY.md) · [Turkish](docs/NETWORK-TOPOLOGY.tr.md)
+
 ## Module Boundaries
 
 NextLedger kriptografik taahhüt, makbuz, doğrulama kanıtı ve yalnız eklemeli sürüm bağlantılarının sahibidir; asıl kayıt, kimlik, yetki kararı veya bağımsız denetim sonucu onun sahipliğinde değildir. NextID/NextRole kimlik/yetkiyi, NextApproval insan kararını, NextAudit bağımsız doğrulamayı, NextLog kısıtlı teknik kayıtları, NextMonitor sağlığı, NextConfig özel kurumsal ayar ve güvenli anahtar referanslarını yönetir. NextCollect, NextContribution, NextResult ve NextApproval uygun kanıt sunabilir. NextVote oy gizliliğini korur; seçmenle ilişkilendirilmiş oylar yerine yalnız onaylı toplu veya ilişkilendirilemez kanıtlar kullanılır.

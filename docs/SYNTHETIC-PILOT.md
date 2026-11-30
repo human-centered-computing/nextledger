@@ -26,3 +26,19 @@
 | Lawful off-chain deletion | Data removed according to approved policy; retained minimal evidence does not recover private content; unverifiable status disclosed |
 
 Measure false acceptance of tampered fixtures (target zero in defined suite, not a proof of universal security), false rejection, missing event detection, manual verification time, latency and resource cost. Predeclare baseline, sample, target and acceptance before the pilot; independently document errors, limitations and affected people. No deployment based solely on passing synthetic tests.
+
+## Consortium Acceptance
+
+Run the proposed [two-organization topology](NETWORK-TOPOLOGY.md) in an explicitly authorized synthetic environment only.
+
+| Case | Required observation |
+| --- | --- |
+| One of four orderers stops | Remaining three can make progress in the healthy synthetic network; measure latency and verify ledger consistency |
+| Both orderers of one organization stop | Ordering cannot reach quorum; no newly finalized receipt; pending state is visible and recoverable |
+| One organization's only peer unavailable or endorsement absent | New evidence cannot receive both required endorsements; do not bypass the policy |
+| Unauthorized or unilateral membership/configuration update | Rejected under the applicable initial dual-organization approval/policy rules |
+| Approved third lab organization joins with a limited peer role | Authorized history replay/sync verified against checkpoints; access reviewed; no implicit endorsement or ordering authority |
+| Revocation, healthy BFT reconfiguration and recovery | Authorized certificate/role changes, health checks, documented supported procedure, ledger convergence; no ledger rewrite |
+| Independence and privacy | Explicitly label single-operator simulation; no actual institutional credentials or raw personal/source data; assess historic disclosure before any admission |
+
+No pilot result is asserted in this plan.
