@@ -1,0 +1,5 @@
+# Local synthetic test data and keys; never commit
+deploy/testnet/.runtime/
+deploy/testnet/.env
+__pycache__/
+*.pyc
