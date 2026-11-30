@@ -1,5 +1,7 @@
 # Architecture & Evidence Contract
 
+> **Current consensus direction:** The former Fabric candidate and related architecture references below are historical; [NLEDGER-R01](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLedger/COMETBFT-ROADMAP.md) selects pinned CometBFT for the next synthetic pilot. The off-chain evidence, privacy and independent verification requirements still apply. The NextLedger ABCI app, API and durable pending queue are not implemented by the sample testnet.
+
 **Status:** Design foundation. Founder approved establishment of NextLedger and the direction of permissioned blockchain integrity. This is not a working chain, implementation proof, final technology selection, legal timestamp service or security acceptance.
 
 ## Principles

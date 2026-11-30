@@ -1,5 +1,7 @@
 # Synthetic Pilot & Acceptance
 
+> **Current pilot:** [Four-validator CometBFT lab](../deploy/testnet/README.md) and [NLEDGER-R01](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLedger/COMETBFT-ROADMAP.md) supersede Fabric-specific test cases below, retained as historical design. Three of four votes finalize blocks; two online nodes cannot finalize. Product-specific authorization, receipt proofs and durable pending queue remain future work. No execution result claimed.
+
 **Status:** Proposed test plan; no tests or network have run. No real data, institution connection, node appointment, key issuance or production deployment authorized by this repository foundation.
 
 ## Pilot Sequence
