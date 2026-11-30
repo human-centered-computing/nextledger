@@ -28,16 +28,17 @@ def rpc(node, method, params=None):
 
 def wait(label, check, seconds=120):
     deadline = time.monotonic() + seconds
+    last_error = None
     while time.monotonic() < deadline:
         try:
             value = check()
             if value:
                 print("PASS:", label, flush=True)
                 return value
-        except (OSError, RuntimeError, KeyError, ValueError):
-            pass
+        except (OSError, RuntimeError, KeyError, ValueError) as exc:
+            last_error = repr(exc)
         time.sleep(1)
-    raise AssertionError("Timed out: " + label)
+    raise AssertionError(f"Timed out: {label}; last RPC error: {last_error}")
 
 def status(i):
     return rpc(i, "status")["sync_info"]
