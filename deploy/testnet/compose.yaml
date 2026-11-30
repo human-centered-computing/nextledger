@@ -25,7 +25,7 @@ services:
           echo "Existing lab state: refuse to overwrite. Use a new lab or archive state manually." >&2
           exit 1
         fi
-        cometbft testnet --v 4 --o /lab/nodes --populate-persistent-peers --hostname-prefix node
+        cometbft --home /lab/.init testnet --v 4 --o /lab/nodes --populate-persistent-peers --hostname-prefix node
     volumes: ["./.runtime:/lab"]
     networks: [lab]
   node0:
