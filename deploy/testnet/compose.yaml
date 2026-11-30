@@ -46,4 +46,4 @@ services:
     ports: ["127.0.0.1:27660:26657"]
 networks:
   lab:
-    internal: true
+    driver: bridge
