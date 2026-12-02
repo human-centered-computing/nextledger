@@ -11,6 +11,8 @@ function render(data) {
   current = data;
   document.getElementById('chain').textContent = data.chain_id;
   document.getElementById('reachable').textContent = `${data.nodes.filter(node => node.available).length} / 4`;
+  document.getElementById('applications').textContent = (data.ledger?.applications || []).map(app => app.name).join(' · ') || '—';
+  document.getElementById('transactions').textContent = data.ledger?.receipt_count ?? '—';
   const target = document.getElementById('nodes'); target.replaceChildren();
   for (const node of data.nodes) {
     const card = document.createElement('article'); card.className = 'node';

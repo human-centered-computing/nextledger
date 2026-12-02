@@ -243,7 +243,10 @@ func (s *Server) Handler() http.Handler {
 			}(i, p)
 		}
 		wg.Wait()
-		respond(w, 200, map[string]any{"chain_id": s.chain, "nodes": results, "required_votes": 3, "mode": "LOCAL_SYNTHETIC_PILOT", "independent_institutions": false, "proof_verified": false})
+		var summary any
+		// Public aggregate/application names only; source records, keys and queue credentials stay private.
+		_ = s.query(r.Context(), "/summary", "", &summary)
+		respond(w, 200, map[string]any{"chain_id": s.chain, "nodes": results, "ledger": summary, "required_votes": 3, "mode": "LOCAL_SYNTHETIC_PILOT", "independent_institutions": false, "proof_verified": false})
 	})
 	mux.HandleFunc("POST /api/v1/submissions", func(w http.ResponseWriter, r *http.Request) {
 		if !s.authorized(r) {

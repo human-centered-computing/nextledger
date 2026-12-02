@@ -18,7 +18,9 @@
     "refresh": "Updated: ",
     "integrity": "A receipt records integrity, not source truth or human benefit. Independent inclusion-proof verification remains pending.",
     "error": "Network status unavailable.",
-    "language": "Language"
+    "language": "Language",
+    "applications": "Registered sources",
+    "transactions": "Committed chain transactions"
   },
   "tr": {
     "mode": "YEREL BLOK ZİNCİRİ PİLOTU",
@@ -39,7 +41,9 @@
     "refresh": "Güncelleme: ",
     "integrity": "Makbuz bütünlüğü kaydeder; kaynak doğruluğunu veya insani faydayı kanıtlamaz. Bağımsız dahil etme kanıtı doğrulaması henüz tamamlanmadı.",
     "error": "Ağ durumuna erişilemiyor.",
-    "language": "Dil"
+    "language": "Dil",
+    "applications": "Kayıtlı kaynak uygulamalar",
+    "transactions": "Zincire işlenen toplam işlem"
   },
   "de": {
     "mode": "LOKALER BLOCKCHAIN-PILOT",
@@ -60,7 +64,9 @@
     "refresh": "Aktualisiert: ",
     "integrity": "Ein Beleg dokumentiert Integrität, keine Wahrheit oder menschlichen Nutzen. Unabhängige Inklusionsprüfung steht noch aus.",
     "error": "Netzwerkstatus nicht verfügbar.",
-    "language": "Sprache"
+    "language": "Sprache",
+    "applications": "Registrierte Quellanwendungen",
+    "transactions": "Bestätigte Kettentransaktionen"
   },
   "ar": {
     "mode": "شبكة بلوك تشين محلية تجريبية",
@@ -81,6 +87,8 @@
     "refresh": "آخر تحديث: ",
     "integrity": "يسجل الإيصال سلامة الأدلة ولا يثبت صحة المصدر أو المنفعة الإنسانية. التحقق المستقل من إثبات الإدراج لم يكتمل.",
     "error": "حالة الشبكة غير متاحة.",
-    "language": "اللغة"
+    "language": "اللغة",
+    "applications": "تطبيقات المصدر المسجلة",
+    "transactions": "معاملات السلسلة المثبتة"
   }
 }
