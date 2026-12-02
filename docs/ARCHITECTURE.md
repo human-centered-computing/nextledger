@@ -1,3 +1,5 @@
+> **Local executable pilot, 2026-12-02:** [analysis](LOCAL-PILOT-ANALYSIS.md), [deployment and actual acceptance](LOCAL-DEPLOYMENT.md). Four real ABCI application nodes, durable authenticated relay APIs and NextLife status integration are implemented locally. The historical foundation below is retained; production and independent cryptographic proof acceptance remain pending.
+
 # Architecture & Evidence Contract
 
 > **Current consensus direction:** The former Fabric candidate and related architecture references below are historical; [NLEDGER-R01](https://github.com/human-centered-computing/nextroadmap/blob/main/NextLedger/COMETBFT-ROADMAP.md) selects pinned CometBFT for the next synthetic pilot. The off-chain evidence, privacy and independent verification requirements still apply. The NextLedger ABCI app, API and durable pending queue are not implemented by the sample testnet.

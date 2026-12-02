@@ -11,6 +11,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"sync"
 	"time"
@@ -235,6 +236,20 @@ func (a *App) Query(_ context.Context, r *types.RequestQuery) (*types.ResponseQu
 	}
 	var v any
 	switch r.Path {
+	case "/summary":
+		type source struct {
+			ID   uint64 `json:"id"`
+			Name string `json:"name"`
+		}
+		sources := make([]source, 0, len(s.Applications))
+		for _, app := range s.Applications {
+			sources = append(sources, source{app.ID, app.Name})
+		}
+		sort.Slice(sources, func(i, j int) bool { return sources[i].ID < sources[j].ID })
+		v = struct {
+			Applications []source `json:"applications"`
+			ReceiptCount int      `json:"receipt_count"`
+		}{sources, len(s.Receipts)}
 	case "/application", "/receipt":
 		id, err := strconv.ParseUint(string(r.Data), 10, 64)
 		if err != nil || id == 0 {

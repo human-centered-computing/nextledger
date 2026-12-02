@@ -1,3 +1,5 @@
+> **2026-12-02 update:** The real four-node application/API integration now lives in [deploy/local](../docs/LOCAL-DEPLOYMENT.md). The older demo recipe remains separate. The historical P2 baseline and limitations below are preserved.
+
 # NextLedger P2 — application core (pilot)
 
 This is the first **synthetic** application layer for the pinned CometBFT v0.40.0

@@ -2,6 +2,16 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+
+## Yerel uygulama pilotu — 2026-12-02
+
+Gerçek NextLedger ABCI çekirdeği dört ayrı CometBFT düğümüne bağlandı. Her düğüm kendi API'sini,
+kalıcı imzalı işlem kuyruğunu ve durum arayüzünü kullanır. İngilizce varsayılandır; Türkçe,
+Almanca ve Arapça (RTL) seçilebilir. Aynı uygulama bağımsız ve NextLife içinde açılır.
+[Analiz](docs/LOCAL-PILOT-ANALYSIS.md) ve [kurulum / gerçek testler](docs/LOCAL-DEPLOYMENT.md)
+İngilizce kanonik kaynaktır. Bu tek bilgisayarlı sentetik pilottur; bağımsız kriptografik makbuz
+kanıtı doğrulaması henüz tamamlanmadı. Gerçek kurum veya kaynak kayıt bağlantısı yapılmadı.
+
 ## Purpose
 
 NextLedger, NextLife'ın bağımsız ve ortak veri bütünlüğü ve izinli blok zinciri kanıt modülüdür. Yetkilendirilmiş kayıt sürümlerine kriptografik taahhütler bağlayarak bağımsız yönetilen doğrulama alanlarında değişiklik, kayıt zincirinin kesilmesi ve yetkisiz değiştirmeyi tespit etmeyi amaçlar. Kripto para üretmez ve asıl verinin sahibi değildir.
@@ -43,4 +53,4 @@ NextLedger kriptografik taahhüt, makbuz, doğrulama kanıtı ve yalnız eklemel
 - [NIST IR 8202](https://csrc.nist.gov/pubs/ir/8202/final)
 - [RFC 9162](https://datatracker.ietf.org/doc/html/rfc9162)
 
-**Status:** Dört düğümlü sentetik Docker yapılandırması ve test betikleri incelemeye hazır; çalışma sonucu, ürün kanıt API'si veya kurumsal kurulum iddia edilmez.
+**Durum:** Çalışan yerel sentetik uygulama pilotu. Tarihli kabul kaydı yukarıdadır; üretime hazır olma ve kurumsal kurulum henüz doğrulanmadı.
