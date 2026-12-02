@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/ed25519"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
@@ -80,6 +81,21 @@ func TestABCIReplicasAndRestart(t *testing.T) {
 	if err != nil || q.Code != 0 || len(q.Value) == 0 {
 		t.Fatal("committed receipt unavailable")
 	}
+	summary, err := restarted.Query(ctx, &types.RequestQuery{Path: "/summary"})
+	if err != nil || summary.Code != 0 {
+		t.Fatal("committed source summary unavailable")
+	}
+	var totals struct {
+		Applications []struct {
+			ID   uint64 `json:"id"`
+			Name string `json:"name"`
+		} `json:"applications"`
+		ReceiptCount int `json:"receipt_count"`
+	}
+	if json.Unmarshal(summary.Value, &totals) != nil || len(totals.Applications) != 1 || totals.Applications[0].Name != "contribution" || totals.ReceiptCount != 1 {
+		t.Fatal("incorrect public source summary")
+	}
+
 	p, err := restarted.Query(ctx, &types.RequestQuery{Path: "/receipt", Data: []byte("1"), Prove: true})
 	if err != nil || p.Code == 0 {
 		t.Fatal("unsupported proof claimed")
