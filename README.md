@@ -2,6 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+
+## Local application pilot — 2026-12-02
+
+The real NextLedger ABCI core is now wired to four separate CometBFT nodes, each with an
+independent API, persistent signed-transaction queue and status interface. English is default;
+Turkish, German and Arabic (RTL) are selectable. Standalone and NextLife access use the same app.
+See [analysis](docs/LOCAL-PILOT-ANALYSIS.md) and [setup / observed tests](docs/LOCAL-DEPLOYMENT.md).
+
+This is a single-host synthetic pilot. Receipt responses explicitly disclose that independent
+cryptographic proof verification is pending. No actual institutions or source records are connected.
+
 ## Purpose
 
 NextLedger is the independent, shared record-integrity and permissioned blockchain evidence module of NextLife. It anchors cryptographic commitments to authorized record revisions so tampering, truncation and unauthorized replacement can be detected across independently controlled verification domains. It does not issue a currency or own the source data.
@@ -43,4 +54,4 @@ NextLedger owns evidence commitments, receipts, verification proofs and append-o
 - [NIST IR 8202](https://csrc.nist.gov/pubs/ir/8202/final)
 - [RFC 9162](https://datatracker.ietf.org/doc/html/rfc9162)
 
-**Status:** Four-node synthetic Docker configuration and smoke harness prepared for review; no runtime result, product evidence API or institutional deployment is claimed.
+**Status:** Executable local synthetic application pilot. See the dated local acceptance record above; production readiness and institutional deployment remain unverified.

@@ -2,6 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
+
+## Lokaler Anwendungspilot — 2026-12-02
+
+Der echte NextLedger-ABCI-Kern ist mit vier separaten CometBFT-Knoten verbunden. Jeder Knoten
+besitzt eine eigene API, eine persistente Warteschlange signierter Transaktionen und eine
+Statusoberfläche. Englisch ist Standard; Türkisch, Deutsch und Arabisch (RTL) sind wählbar.
+Dieselbe Anwendung läuft unabhängig und in NextLife. [Analyse](docs/LOCAL-PILOT-ANALYSIS.md)
+und [Installation / Tests](docs/LOCAL-DEPLOYMENT.md) sind die kanonischen englischen Quellen.
+Synthetischer Einzelhost-Pilot; unabhängige kryptografische Belegprüfung steht noch aus.
+Keine tatsächlichen Institutionen oder Quelldatensätze sind verbunden.
+
 ## Purpose
 
 NextLedger ist das eigenständige gemeinsame Modul für Datenintegrität und Nachweise auf einer zugangsbeschränkten Blockchain von NextLife. Kryptografische Nachweise für autorisierte Datensatzrevisionen ermöglichen die Erkennung von Manipulationen, Kürzungen und unbefugten Ersetzungen in unabhängig verwalteten Prüfbereichen. Das Modul gibt keine Währung aus und besitzt keine Quelldaten.
@@ -43,4 +54,4 @@ NextLedger verantwortet kryptografische Nachweise, Belege und anhängbare Revisi
 - [NIST IR 8202](https://csrc.nist.gov/pubs/ir/8202/final)
 - [RFC 9162](https://datatracker.ietf.org/doc/html/rfc9162)
 
-**Status:** Docker-Konfiguration und Testskripte zur Prüfung vorbereitet; kein Laufzeitergebnis, produktive API oder institutionelle Bereitstellung.
+**Status:** Ausführbarer lokaler synthetischer Anwendungspilot. Siehe datierten Abnahmeeintrag oben; Produktionsreife und institutionelle Bereitstellung sind nicht verifiziert.

@@ -289,3 +289,8 @@ func (s *State) FinishBlock(height int64) error {
 	s.Height = height
 	return nil
 }
+
+// DecodeTransaction exposes the canonical wire contract without weakening validation.
+// Consensus Apply still validates the signature and registered application policy.
+func DecodeTransaction(raw []byte) (Transaction, error) { return parse(raw) }
+func PayloadHash(p Payload) string                      { return hash("nextledger.payload.v1", canonical(p)) }
