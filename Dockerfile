@@ -1,17 +1,17 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.25.0-bookworm@sha256:81dc45d05a7444ead8c92a389621fafabc8e40f8fd1a19d7e5df14e61e98bc1a AS core
+FROM golang:1.27-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS core
 ARG CORE_COMMIT=0880b4d378f347ab16e54ec677ff50d803f37d62
 ARG CORE_TREE=083ecc3cf413b6333ffe47c2b0ce1d91ce84a259
 WORKDIR /core
 RUN git init && git remote add origin https://github.com/cometbft/cometbft.git && git fetch --depth 1 origin "$CORE_COMMIT" && git checkout --detach FETCH_HEAD && test "$(git rev-parse HEAD^{tree})" = "$CORE_TREE"
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -o /out/cometbft ./cmd/cometbft
-FROM golang:1.25.0-bookworm@sha256:81dc45d05a7444ead8c92a389621fafabc8e40f8fd1a19d7e5df14e61e98bc1a AS app
+FROM golang:1.27-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS app
 WORKDIR /src
 COPY app/go.mod app/go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download && go mod verify
 COPY app/ ./
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build go test ./... && go vet ./... && CGO_ENABLED=0 go build -trimpath -o /out/ ./cmd/...
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 COPY --from=core /out/cometbft /usr/local/bin/cometbft
 COPY --from=core /core/LICENSE /licenses/CometBFT-LICENSE
