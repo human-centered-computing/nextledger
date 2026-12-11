@@ -2,6 +2,8 @@
 
 # NextLedger — Blockchain & Record Integrity
 
+[سير العمل والخوارزمية (بالإنجليزية)](docs/WORKFLOW.md)
+
 
 
 ## تجربة التطبيق المحلية — 2026-12-02

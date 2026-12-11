@@ -2,6 +2,8 @@
 
 # NextLedger — Blockchain e integridad de registros
 
+[Flujo de trabajo y algoritmo (inglés)](docs/WORKFLOW.md)
+
 ## Piloto de aplicación local — 2026-12-02
 
 El núcleo ABCI real de NextLedger está conectado a cuatro nodos CometBFT independientes, cada cual con API propia, cola persistente de transacciones firmadas e interfaz de estado. Inglés por defecto; turco, alemán y árabe (RTL) seleccionables. El acceso independiente y desde NextLife usa la misma aplicación.
