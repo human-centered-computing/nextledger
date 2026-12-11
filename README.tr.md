@@ -2,6 +2,8 @@
 
 # NextLedger — Blockchain & Record Integrity
 
+[İş akışı ve algoritma](docs/WORKFLOW.tr.md)
+
 
 
 ## Yerel uygulama pilotu — 2026-12-02

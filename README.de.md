@@ -2,6 +2,8 @@
 
 # NextLedger — Blockchain & Record Integrity
 
+[Ablauf und Algorithmus (Englisch)](docs/WORKFLOW.md)
+
 
 
 ## Lokaler Anwendungspilot — 2026-12-02

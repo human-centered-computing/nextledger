@@ -2,6 +2,8 @@
 
 # NextLedger — Blockchain û yekparebûna tomarê
 
+[Herikîna kar û algorîtma (Îngilîzî)](docs/WORKFLOW.md)
+
 ## Ceribandina sepana herêmî — 2026-12-02
 
 Core ya rast a NextLedger ABCI bi çar girêkên serbixwe yên CometBFT ve girêdayî ye. Her yek API, rêza domdar a danûstandinên îmzekirî û navrûya rewşê ya xwe heye. Îngilîzî standard e; tirkî, almanî û erebî (ji rastê ber bi çepê) dikarin bên bijartin. Hem gihîştina serbixwe hem gihîştina bi NextLife heman sepanê bi kar tînin.
