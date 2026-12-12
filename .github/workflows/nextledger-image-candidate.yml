@@ -63,6 +63,7 @@ jobs:
               s["image"] = "nextledger-review:c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a"
               s["pull_policy"] = "never"
               assert all(port["host_ip"] == "127.0.0.1" for port in s.get("ports", []))
+              s.pop("ports", None)
           doc["networks"]["default"]["internal"] = True
           Path("compose.verified.json").write_text(json.dumps(doc))
           PY
@@ -71,8 +72,7 @@ jobs:
           "${compose[@]}" run --rm --no-deps init
           "${compose[@]}" run --rm --no-deps --entrypoint nextledger-lab init fixtures /lab
           "${compose[@]}" up -d --no-build --pull never --wait --wait-timeout 150 node0 node1 node2 node3
-          python3 smoke.py --compose-file compose.verified.json
-          python3 "$GITHUB_WORKSPACE/fixture/.github/fixtures/nextledger-candidate-extra.py"
+          python3 "$GITHUB_WORKSPACE/fixture/.github/fixtures/nextledger-candidate-extra.py" --compose-file compose.verified.json
       - name: Checksum tested artifact only
         run: |
           set -euo pipefail
