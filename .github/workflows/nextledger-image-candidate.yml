@@ -1,0 +1,88 @@
+name: Verify exact NextLedger product candidate (no deployment)
+
+on:
+  push:
+    branches: [ci/harran-nextledger-image-candidate]
+    paths: [.github/workflows/nextledger-image-candidate.yml, .github/fixtures/nextledger-candidate-extra.py]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a
+          path: product
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fixture
+          persist-credentials: false
+          sparse-checkout: .github/fixtures
+      - name: Build exact public product and pinned CometBFT with Go tests and notices
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a'
+          grep -q "GNU AFFERO GENERAL PUBLIC LICENSE" LICENSE
+          for lock in CORE_COMMIT CORE_TREE; do
+            value="$(sed -n "s/^$lock=//p" core.lock)"
+            [[ "$value" =~ ^[0-9a-f]{40}$ ]]
+            grep -qx "ARG $lock=$value" Dockerfile
+          done
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          git archive 'c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a' Dockerfile LICENSE core.lock app deploy/local/start.sh | tar -x -C "$stage"
+          DOCKER_BUILDKIT=1 docker build --platform linux/amd64 \
+            --label org.opencontainers.image.source=https://github.com/human-centered-computing/nextledger \
+            --label org.opencontainers.image.revision=c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a \
+            --label 'org.opencontainers.image.licenses=AGPL-3.0 AND Apache-2.0' \
+            --tag nextledger-review:c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a "$stage"
+          docker run --rm --network none --entrypoint /bin/sh nextledger-review:c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a -ec \
+            'test -s /licenses/NextLedger-LICENSE && test -s /licenses/CometBFT-LICENSE && test -s /licenses/CometBFT-NOTICE'
+      - name: Four isolated synthetic validators, protected receipt/append workflow and quorum recovery
+        working-directory: product/deploy/local
+        env:
+          NO_PROXY: 127.0.0.1,localhost
+        run: |
+          set -euo pipefail
+          export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
+          umask 077; mkdir .runtime
+          docker compose config --format json > compose.expanded.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          doc = json.loads(Path("compose.expanded.json").read_text())
+          assert set(doc["services"]) == {"init", "node0", "node1", "node2", "node3"}
+          for s in doc["services"].values():
+              s.pop("build", None)
+              s["image"] = "nextledger-review:c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a"
+              s["pull_policy"] = "never"
+              assert all(port["host_ip"] == "127.0.0.1" for port in s.get("ports", []))
+          doc["networks"]["default"]["internal"] = True
+          Path("compose.verified.json").write_text(json.dumps(doc))
+          PY
+          compose=(docker compose -f compose.verified.json)
+          trap '"${compose[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true' EXIT
+          "${compose[@]}" run --rm --no-deps init
+          "${compose[@]}" run --rm --no-deps --entrypoint nextledger-lab init fixtures /lab
+          "${compose[@]}" up -d --no-build --pull never --wait --wait-timeout 150 node0 node1 node2 node3
+          python3 smoke.py --compose-file compose.verified.json
+          python3 "$GITHUB_WORKSPACE/fixture/.github/fixtures/nextledger-candidate-extra.py"
+      - name: Checksum tested artifact only
+        run: |
+          set -euo pipefail
+          docker save nextledger-review:c0d1dd5752d1319039acbb9682d9d4ee3f4c9f6a | gzip -1 > nextledger-candidate.tar.gz
+          sha256sum nextledger-candidate.tar.gz > nextledger-candidate.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextledger-review-c0d1dd5752d1
+          path: |
+            nextledger-candidate.tar.gz
+            nextledger-candidate.sha256
+          retention-days: 3
+          if-no-files-found: error
