@@ -1,0 +1,34 @@
+# Synthetic isolated test only. No TCP ports are published to the host.
+services:
+  node0:
+    ports: !reset []
+  node1:
+    ports: !reset []
+  node2:
+    ports: !reset []
+  node3:
+    ports: !reset []
+  observer:
+    image: "${LEDGER_LAB_IMAGE:-hcc/nextledger:local}"
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    volumes: ["${LEDGER_LAB_RUNTIME:?synthetic runtime must be set}/observer:/node"]
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        nextledger-abci -state-dir /node/app -listen tcp://127.0.0.1:26658 &
+        app=$$!
+        cometbft start --home /node --proxy_app tcp://127.0.0.1:26658 --rpc.laddr tcp://127.0.0.1:26657 --rpc.unsafe=false --p2p.pex=false &
+        node=$$!
+        trap 'kill "$$app" "$$node" 2>/dev/null || true; wait || true' EXIT
+        trap 'exit 0' TERM INT
+        wait -n "$$app" "$$node"
+        exit 1
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:26657/status"]
+      interval: 2s
+      timeout: 2s
+      retries: 20

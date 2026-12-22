@@ -1,6 +1,6 @@
 name: nextledger-local
 x-node: &node
-  image: hcc/nextledger:local
+  image: "${LEDGER_LAB_IMAGE:-hcc/nextledger:local}"
   build:
     context: ../..
     dockerfile: Dockerfile
@@ -15,27 +15,27 @@ x-node: &node
     LEDGER_RPC_PEERS: http://node0:26657,http://node1:26657,http://node2:26657,http://node3:26657
 services:
   init:
-    image: hcc/nextledger:local
+    image: "${LEDGER_LAB_IMAGE:-hcc/nextledger:local}"
     build:
       context: ../..
     profiles: [tools]
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     entrypoint: [nextledger-lab]
     command: [init, /lab]
-    volumes: ["./.runtime:/lab"]
+    volumes: ["${LEDGER_LAB_RUNTIME:-./.runtime}:/lab"]
   node0:
     <<: *node
-    volumes: ["./.runtime/nodes/node0:/node"]
+    volumes: ["${LEDGER_LAB_RUNTIME:-./.runtime}/nodes/node0:/node"]
     ports: ["127.0.0.1:18213:8080", "127.0.0.1:28657:26657"]
   node1:
     <<: *node
-    volumes: ["./.runtime/nodes/node1:/node"]
+    volumes: ["${LEDGER_LAB_RUNTIME:-./.runtime}/nodes/node1:/node"]
     ports: ["127.0.0.1:18214:8080", "127.0.0.1:28658:26657"]
   node2:
     <<: *node
-    volumes: ["./.runtime/nodes/node2:/node"]
+    volumes: ["${LEDGER_LAB_RUNTIME:-./.runtime}/nodes/node2:/node"]
     ports: ["127.0.0.1:18215:8080", "127.0.0.1:28659:26657"]
   node3:
     <<: *node
-    volumes: ["./.runtime/nodes/node3:/node"]
+    volumes: ["${LEDGER_LAB_RUNTIME:-./.runtime}/nodes/node3:/node"]
     ports: ["127.0.0.1:18216:8080", "127.0.0.1:28660:26657"]
