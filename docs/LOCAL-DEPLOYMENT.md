@@ -92,3 +92,23 @@ See [sanitized acceptance record](LOCAL-ACCEPTANCE-2026-12-02.json). These tests
 and state; they do not establish independent cryptographic proof verification or institutional
 administrative independence. No real institution, personal record, currency or external payment
 is part of this installation.
+
+## Non-voting full peer admission (isolated)
+
+Run `python3 deploy/local/observer-test.py --build` from the repository root
+with Docker Engine/Desktop, current Compose v2 and Python 3. It creates a fresh,
+temporary synthetic chain. Only its public genesis and Docker peer addresses are
+copied to an extra node; that node generates its own local identity, stays out of
+the genesis validator set and runs no NextLedger write API. The acceptance
+profile removes every published host port. The test uses Docker-internal
+loopback RPC and removes only the isolated project afterward.
+
+The checks cover joining after finalized history exists, identical block and
+application hashes at the same heights, the exact synthetic evidence transaction,
+zero observer voting power, offline
+catch-up with the same node identity, continued three-voter operation,
+non-finalization with two voters plus the observer, and recovery. This is
+one-host Docker evidence, not cross-device or cross-institution acceptance.
+No GitHub uploads, real user records, wallet operations or existing deployments
+are involved. Production enrollment must separately pin an approved genesis
+and authorized peers through NextSetup, and retain the protected network policy.
